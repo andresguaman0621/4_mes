@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Novia - 4 Meses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        .handwriting {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Animaciones */
+        .split-section {
+            transition: all 0.5s ease-in-out;
+        }
+
+        .split-section:hover {
+            flex-grow: 1.2;
+        }
+
+        .float {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translate(0, 0px);
+            }
+
+            50% {
+                transform: translate(0, 15px);
+            }
+
+            100% {
+                transform: translate(0, -0px);
+            }
+        }
+
+        .hidden-el {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .show-el {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Fondo animado para la sorpresa */
+        .love-bg {
+            background-color: #ffe4e1;
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1h2v2H1V1zm4 0h2v2H5V1zm4 0h2v2H9V1zm4 0h2v2h-2V1zm4 0h2v2h-2V1zm-4 4h2v2h-2V5zm-4 0h2v2H5V5zm-4 0h2v2H1V5zm16 0h2v2h-2V5zm0 4h2v2h-2V9zm-4 0h2v2h-2V9zm-4 0h2v2H9V9zm-4 0h2v2H5V9zm-4 0h2v2H1V9zm16 4h2v2h-2v-2zm-4 0h2v2h-2v-2zm-4 0h2v2H9v-2zm-4 0h2v2H5v-2zm-4 0h2v2H1v-2zm16 4h2v2h-2v-2zm-4 0h2v2h-2v-2zm-4 0h2v2H9v-2zm-4 0h2v2H5v-2zm-4 0h2v2H1v-2z' fill='%23ffb6c1' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stitch: { light: '#a2d2ff', DEFAULT: '#4D96FF', dark: '#005b96' },
+                        sunflower: { light: '#fff3b0', DEFAULT: '#ffd93d', dark: '#ff8400' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="h-screen w-full flex flex-col relative bg-gray-50">
+
+    <nav
+        class="w-full bg-white/80 backdrop-blur-md shadow-sm py-3 px-6 fixed top-0 z-40 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl">💙🌻</span>
+            <span class="font-bold text-gray-700 text-lg hidden md:block">Nuestra Historia</span>
+        </div>
+        <div class="text-center">
+            <h1 class="text-2xl md:text-3xl text-pink-500 font-bold drop-shadow-sm">Felices 4 Meses</h1>
+        </div>
+        <button onclick="askDate()"
+            class="bg-pink-500 hover:bg-pink-600 text-white text-sm md:text-base px-4 py-2 rounded-full shadow transition animate-pulse">
+            <i class="fa-solid fa-lock mr-1"></i> Desbloquear Sorpresa
+        </button>
+    </nav>
+
+    <main class="flex-grow flex flex-col md:flex-row w-full pt-16 h-full">
+
+        <section
+            class="split-section w-full md:w-1/2 h-1/2 md:h-full bg-gradient-to-b from-blue-100 to-stitch-light flex flex-col justify-center items-center p-6 text-center relative overflow-hidden">
+            <div class="z-10 bg-white/40 p-6 rounded-2xl backdrop-blur-sm border border-white/60 shadow-xl max-w-sm">
+                <img src="https://upload.wikimedia.org/wikipedia/en/d/d2/Stitch_%28Lilo_%26_Stitch%29.svg" alt="Stitch"
+                    class="w-28 h-28 mx-auto mb-3 float">
+                <h2 class="text-3xl text-stitch-dark">Mi Stitch</h2>
+                <p class="text-slate-800 text-sm mb-4 font-semibold">"Ohana significa familia"</p>
+                <button onclick="openModal('stitch')"
+                    class="bg-stitch hover:bg-stitch-dark text-white font-bold py-2 px-6 rounded-full shadow-lg transition text-sm">
+                    Ver Significado
+                </button>
+            </div>
+            <i class="fa-solid fa-cloud absolute top-20 left-10 text-white/40 text-6xl"></i>
+        </section>
+
+        <section
+            class="split-section w-full md:w-1/2 h-1/2 md:h-full bg-gradient-to-b from-yellow-100 to-sunflower-light flex flex-col justify-center items-center p-6 text-center relative overflow-hidden">
+            <div class="z-10 bg-white/40 p-6 rounded-2xl backdrop-blur-sm border border-white/60 shadow-xl max-w-sm">
+                <div class="w-28 h-28 mx-auto mb-3 flex items-center justify-center float">
+                    <i class="fa-solid fa-sun text-7xl text-sunflower-dark drop-shadow-md"></i>
+                </div>
+                <h2 class="text-3xl text-sunflower-dark">Mi Girasol</h2>
+                <p class="text-slate-800 text-sm mb-4 font-semibold">"Siempre buscando la luz"</p>
+                <button onclick="openModal('sunflower')"
+                    class="bg-sunflower-dark hover:bg-orange-500 text-white font-bold py-2 px-6 rounded-full shadow-lg transition text-sm">
+                    Ver Significado
+                </button>
+            </div>
+            <i class="fa-regular fa-sun absolute bottom-20 right-10 text-yellow-600/20 text-6xl spin-slow"></i>
+        </section>
+
+    </main>
+
+    <div id="modal"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 hidden hidden-modal backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 relative text-center transform scale-95 transition-all duration-300"
+            id="modal-content">
+            <button onclick="closeModal()" class="absolute top-3 right-4 text-gray-400 hover:text-gray-600 text-xl"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="surprise-modal" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog"
+        aria-modal="true">
+
+        <div class="fixed inset-0 bg-black/80 transition-opacity"></div>
+
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+
+                <div
+                    class="love-bg relative transform rounded-3xl text-left shadow-xl transition-all sm:my-8 w-full max-w-2xl border-4 border-pink-300 p-6 md:p-8 my-8">
+
+                    <button onclick="closeSurprise()"
+                        class="absolute top-4 right-4 text-pink-600 hover:text-pink-800 text-2xl z-20">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+
+                    <h2 class="text-3xl md:text-4xl text-pink-600 mb-6 handwriting text-center mt-2">¡Lo lograste, mi
+                        amor! ❤️</h2>
+
+                    <div
+                        class="text-left bg-white/80 p-5 md:p-8 rounded-xl shadow-inner mb-6 font-medium text-gray-700">
+                        <p class="text-lg leading-relaxed mb-4">
+                            <b>Hola, mi vida:</b>
+                        </p>
+                        <p class="text-lg leading-relaxed mb-4">
+                            Si estás leyendo estas líneas, es porque tu corazón no olvidó nuestra coordenada más
+                            importante: <b>17 de Agosto de 2025</b>.
+                        </p>
+                        <p class="text-lg leading-relaxed mb-4">
+                            Ese día, bajo la inmensidad de la <b>Torre Eiffel</b>, no solo te pedí que fueras mi novia;
+                            ese día sellamos una promesa. Fue el instante exacto en que decidí que quería caminar de tu
+                            mano.
+                        </p>
+                        <p class="text-lg leading-relaxed mb-4">
+                            Miro el calendario y dice que han pasado <b>4 meses</b>, pero mi alma siente que te conoce
+                            de toda la vida. Ya vamos caminando hacia el medio año, y en este tiempo hemos vivido un
+                            millón de historias. Hemos pasado por momentos increíbles y otros no tan sencillos, pero
+                            valoro cada uno de ellos. Porque de los ratos difíciles hemos aprendido y nos hemos hecho
+                            más fuertes, y los buenos momentos... esos son simplemente inolvidables.
+                        </p>
+                        <p class="text-lg leading-relaxed mb-4">
+                            Amo nuestra convivencia, esa cercanía que me regalas. Amo sentirte cerquita mío. Quiero que
+                            sepas que te sigo amando con la misma intensidad del <b>Día 1</b>, desde aquel momento en
+                            que esa dulzura de tu voz me enamoró por completo.
+                        </p>
+                        <p class="text-lg leading-relaxed mb-4">
+                            Quise crear este pequeño mundo digital para ti, uniendo dos universos:
+                            <br>💙 <b>Como Stitch:</b> Porque eres divertida, única y a veces un poquito caótica de la
+                            forma más hermosa.
+                            <br>🌻 <b>Como un Girasol:</b> Porque eres luz pura que ilumina mi camino.
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            Espero que disfrutes tus dos regalos. Están pensados con todo mi amor para celebrar lo que
+                            fuimos, lo que somos y todo lo que nos falta por ser.
+                            <br><br>
+                            <b class="text-pink-600 text-xl">Te amo muchísimo.</b>
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-pink-500 text-white rounded-xl p-4 shadow-lg text-center transform hover:scale-105 transition duration-300">
+                        <p class="text-sm uppercase tracking-widest mb-1">Desde aquel día bajo la Torre Eiffel:</p>
+                        <p id="days-count" class="text-3xl font-bold font-mono">Calculando...</p>
+                        <p class="text-xs mt-1 opacity-80">...y cada día cuenta.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Lógica del Modal de Regalos ---
+        const content = {
+            stitch: {
+                title: "💙 Stitch & Ohana",
+                text: "Elegí a Stitch porque representa la familia. A veces la vida puede ser un poco caótica, pero al final del día, mi lugar es contigo. <br><br><b>Regalo 1:</b> Este regalo es para que recuerdes que siempre te cuidaré.",
+                color: "text-blue-600"
+            },
+            sunflower: {
+                title: "🌻 Girasol & Luz",
+                text: "El girasol siempre busca el sol, y yo siempre busco tu sonrisa. Eres mi fuente de energía y felicidad. <br><br><b>Regalo 2:</b> Este regalo es para que sepas que brillas igual de lindo que los girasoles eternamente, siempre.",
+                color: "text-yellow-600"
+            }
+        };
+
+        function openModal(type) {
+            const m = document.getElementById('modal');
+            const b = document.getElementById('modal-body');
+            const d = content[type];
+            b.innerHTML = `
+                <h3 class="text-3xl font-bold ${d.color} mb-4 handwritting">${d.title}</h3>
+                <p class="text-gray-600 text-lg leading-relaxed mb-6">${d.text}</p>
+                <button onclick="closeModal()" class="bg-gray-800 text-white px-6 py-2 rounded-full hover:bg-black transition">Cerrar</button>
+            `;
+            m.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        // --- Lógica de la Fecha Sorpresa ---
+        function askDate() {
+            Swal.fire({
+                title: '🔒 Fecha de Seguridad',
+                text: '¿Cuándo empezó nuestra historia oficial? (Día que te pedí ser mi novia)',
+                icon: 'question',
+                input: 'date',
+                inputAttributes: {
+                    max: '2025-12-31'
+                },
+                confirmButtonText: 'Verificar',
+                confirmButtonColor: '#ec4899',
+                showCancelButton: true,
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const enteredDate = result.value;
+                    // La fecha clave: 2025-08-17
+                    if (enteredDate === '2025-08-17') {
+                        unlockSurprise();
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Ups...',
+                            text: 'Esa fecha no es la correcta. ¡Inténtalo de nuevo mi amor!',
+                            confirmButtonColor: '#ec4899'
+                        });
+                    }
+                }
+            });
+        }
+
+        function unlockSurprise() {
+            // Calcular días
+            const start = new Date('2025-08-17');
+            const now = new Date();
+            const diffTime = Math.abs(now - start);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            document.getElementById('days-count').innerText = diffDays + " Días";
+
+            // Mostrar modal sorpresa
+            const sm = document.getElementById('surprise-modal');
+            sm.classList.remove('hidden');
+
+            // Lanzar MUCHO confeti
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 };
+            var random = function (min, max) { return Math.random() * (max - min) + min; };
+            var interval = setInterval(function () {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        function closeSurprise() {
+            document.getElementById('surprise-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+
+</html>
